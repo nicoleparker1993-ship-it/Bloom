@@ -3,44 +3,68 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#fbf6f1">
-  <meta name="description" content="Bloom — A little space to grow A gentle space to track everyday wellbeing.">
+  <meta name="theme-color" content="#fbf7fa">
+  <meta name="description" content="Bloom — a little space to grow. A gentle personal wellbeing tracker.">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icons/bloom-flower.svg" type="image/svg+xml">
-  <link rel="icon" sizes="192x192" href="./icons/bloom-192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="./icons/bloom-180.png">
+  <link rel="icon" href="./public/icons/bloom.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./public/icons/bloom-192.png">
   <link rel="stylesheet" href="./src/styles.css">
   <title>Bloom — A little space to grow</title>
 </head>
 <body>
-  <div id="app" class="app-shell">
+  <div class="app-shell">
     <header class="topbar">
-      <button class="icon-button menu-trigger" id="menuButton" aria-label="Open menu" aria-expanded="false">☰</button>
-      <a class="brand" href="#" data-page="home" aria-label="Bloom home">
-        <span class="brand-mark">♡</span><span>BLOOM</span>
-      </a>
-      <button class="icon-button quick-trigger" id="quickButton" aria-label="Quick add">＋</button>
+      <button class="round-button" id="menuButton" aria-label="Open menu"><span class="hamburger">☰</span></button>
+      <a class="brand" href="#home" aria-label="Bloom home"><span class="brand-flower">✿</span><span>BLOOM</span></a>
+      <button class="round-button add-button" id="quickButton" aria-label="Quick add">＋</button>
     </header>
 
-    <nav class="popup-menu hidden" id="mainMenu" aria-label="Main menu">
-      <button data-page="home">⌂ <span>Home</span></button>
-      <button data-page="plan">▦ <span>My Plan</span></button>
-      <button data-page="progress">◌ <span>My Progress</span></button>
-      <button data-page="profile">♡ <span>Profile</span></button>
-    </nav>
-    <nav class="popup-menu quick-menu hidden" id="quickMenu" aria-label="Quick add">
-      <div class="menu-heading">Quick add</div>
-      <button data-quick="food">🥑 <span>Food</span></button>
-      <button data-quick="water">💧 <span>Water</span></button>
-      <button data-quick="movement">🌿 <span>Movement</span></button>
-      <button data-quick="care">💊 <span>Medication</span></button>
-    </nav>
+    <main id="appMain">
+      <section class="page active" id="page-home">
+        <div class="intro"><p class="eyebrow">A LITTLE SPACE TO GROW</p><h1>Hello, <span id="homeName">there</span><i>.</i></h1><p class="muted" id="todayLabel"></p></div>
+        <section class="hero-card">
+          <div class="hero-orb"></div><div class="hero-flower">✿</div>
+          <p class="eyebrow">A GENTLE REMINDER</p><h2 id="dailyMessage">Little steps<br>still move you forward.</h2>
+          <p class="hero-copy">There is no perfect way to do today. Just begin where you are.</p>
+          <button class="primary-button" data-go="day">My day <span>→</span></button>
+        </section>
+        <section class="home-section"><div class="section-heading"><div><p class="eyebrow">A SOFT CHECK-IN</p><h2>Today, so far</h2></div><span class="tiny-date" id="shortDate"></span></div>
+          <div class="mini-stats"><div><strong id="homeFood">0</strong><span>Food kcal</span></div><div><strong id="homeWater">0 ml</strong><span>Water</span></div><div><strong id="homeMove">0 min</strong><span>Movement</span></div></div>
+        </section>
+        <section class="home-section spaces-section"><div class="section-heading"><div><p class="eyebrow">MAKE IT YOURS</p><h2>Your spaces</h2></div></div>
+          <div class="space-grid">
+            <button class="space-tile food-tile" data-go="food"><span class="tile-icon">◒</span><b>Food</b><small>Nourish yourself</small><span class="tile-arrow">↗</span></button>
+            <button class="space-tile water-tile" data-go="water"><span class="tile-icon">♧</span><b>Water</b><small>Take a little sip</small><span class="tile-arrow">↗</span></button>
+            <button class="space-tile move-tile" data-go="movement"><span class="tile-icon">✧</span><b>Movement</b><small>Move your way</small><span class="tile-arrow">↗</span></button>
+            <button class="space-tile care-tile" data-go="care"><span class="tile-icon">♡</span><b>My care</b><small>Little check-ins</small><span class="tile-arrow">↗</span></button>
+          </div>
+        </section>
+      </section>
 
-    <main id="screen" class="screen" tabindex="-1"></main>
-    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
-    <div id="modalRoot"></div>
-    <footer class="footer-note">Your journey. Your pace. <span>♡</span></footer>
+      <section class="page" id="page-day"><div class="page-heading"><p class="eyebrow">YOUR DAILY SPACE</p><h1>My day</h1><p class="muted">A little check-in, in your own time.</p></div><div class="date-strip" id="dateStrip"></div><div class="day-list" id="dayList"></div><button class="primary-button wide" id="dayQuick">＋ Add something</button></section>
+
+      <section class="page" id="page-progress"><div class="page-heading"><p class="eyebrow">LOOK HOW FAR YOU'VE COME</p><h1>My progress</h1><p class="muted">Every small thing counts.</p></div><div class="progress-feature"><span class="feature-flower">✿</span><p class="eyebrow">THIS WEEK</p><h2>Your week,<br>at a glance.</h2><p class="muted">Your activity and check-ins will gently build here as you use Bloom.</p></div><div class="progress-list"><button data-go="body"><span class="list-symbol pink">♡</span><span><b>My body</b><small>Weight and measurements</small></span><span>→</span></button><button data-go="movement"><span class="list-symbol lilac">✧</span><span><b>Movement</b><small>Your activity history</small></span><span>→</span></button><button data-go="food"><span class="list-symbol peach">◒</span><span><b>Food & nutrition</b><small>Your daily food log</small></span><span>→</span></button></div></section>
+
+      <section class="page tracker-page" id="page-food"><button class="back-link" data-go="day">← My day</button><div class="page-heading"><p class="eyebrow">NOURISH YOURSELF</p><h1>Food</h1><p class="muted">Keep track of what you enjoy.</p></div><div class="tracker-banner food-banner"><span>◒</span><div><b id="foodTotal">0 kcal</b><small>logged today</small></div></div><div class="tracker-actions"><button class="primary-button" data-add="food">＋ Add food</button></div><div id="foodEntries" class="entry-list"></div></section>
+
+      <section class="page tracker-page" id="page-water"><button class="back-link" data-go="day">← My day</button><div class="page-heading"><p class="eyebrow">A LITTLE HYDRATION</p><h1>Water</h1><p class="muted">A sip at a time.</p></div><div class="water-card"><div class="water-glass"><div class="water-fill" id="waterFill"></div><span>💧</span></div><div class="water-reading"><strong id="waterTotal">0</strong><span>ml today</span><small id="waterGoalText">Goal: 2,000 ml</small></div></div><div class="water-buttons"><button data-water="150">+150 ml</button><button data-water="250">+250 ml</button><button data-water="500">+500 ml</button></div><div class="soft-note">You can change your daily goal in Profile.</div><div id="waterEntries" class="entry-list"></div></section>
+
+      <section class="page tracker-page" id="page-movement"><button class="back-link" data-go="day">← My day</button><div class="page-heading"><p class="eyebrow">MOVE YOUR WAY</p><h1>Movement</h1><p class="muted">It all counts, whatever it looks like.</p></div><div class="tracker-banner move-banner"><span>✧</span><div><b id="moveTotal">0 min</b><small>movement today</small></div></div><button class="primary-button" data-add="movement">＋ Log movement</button><div id="movementEntries" class="entry-list"></div></section>
+
+      <section class="page tracker-page" id="page-care"><button class="back-link" data-go="day">← My day</button><div class="page-heading"><p class="eyebrow">LOOK AFTER YOU</p><h1>My care</h1><p class="muted">A simple place for your medication check-ins.</p></div><button class="primary-button" data-add="medication">＋ Add medication</button><div id="medicationList" class="entry-list"></div><h2 class="subheading">Today's check-ins</h2><div id="careEntries" class="entry-list"></div></section>
+
+      <section class="page tracker-page" id="page-body"><button class="back-link" data-go="progress">← My progress</button><div class="page-heading"><p class="eyebrow">YOUR BODY, YOUR WAY</p><h1>My body</h1><p class="muted">Notice your progress without pressure.</p></div><div class="body-card"><p class="eyebrow">LATEST WEIGHT</p><strong id="latestWeight">—</strong><span>kg</span></div><button class="primary-button" data-add="weight">＋ Add weigh-in</button><button class="secondary-button" data-add="measurement">＋ Add measurements</button><div id="bodyEntries" class="entry-list"></div></section>
+
+      <section class="page tracker-page" id="page-kitchen"><button class="back-link" data-go="day">← My day</button><div class="page-heading"><p class="eyebrow">MADE AT HOME</p><h1>My kitchen</h1><p class="muted">Recipes and little shopping lists.</p></div><button class="primary-button" data-add="recipe">＋ Save a recipe</button><button class="secondary-button" data-add="shopping">＋ Shopping list item</button><div id="recipeEntries" class="entry-list"></div><div id="shoppingEntries" class="entry-list"></div></section>
+
+      <section class="page" id="page-profile"><div class="page-heading"><p class="eyebrow">A LITTLE ABOUT YOU</p><h1>Profile</h1><p class="muted">Make Bloom feel like your space.</p></div><div class="profile-card"><div class="avatar">✿</div><div><b id="profileName">There</b><small>Your Bloom space</small></div></div><form id="profileForm" class="settings-form"><label>Your name<input id="nameInput" placeholder="Your name" maxlength="30"></label><label>Daily water goal (ml)<input id="goalInput" type="number" min="100" max="10000" step="50"></label><button class="primary-button wide" type="submit">Save my details</button></form><div class="soft-note">Your information is saved on this device. Bloom does not send it to an account or cloud service.</div><button class="text-danger" id="resetButton">Reset Bloom data</button></section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation"><button data-go="home" class="nav-item selected"><span>⌂</span><small>Home</small></button><button data-go="day" class="nav-item"><span>♡</span><small>My day</small></button><button data-go="progress" class="nav-item"><span>✧</span><small>Progress</small></button><button data-go="profile" class="nav-item"><span>☻</span><small>Profile</small></button></nav>
   </div>
-  <script type="module" src="./src/app.js"></script>
+
+  <div class="overlay hidden" id="overlay"><div class="sheet" role="dialog" aria-modal="true"><div class="sheet-handle"></div><button class="sheet-close" id="closeSheet" aria-label="Close">×</button><div id="sheetContent"></div></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="./src/app.js"></script>
 </body>
 </html>
